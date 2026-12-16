@@ -1,0 +1,98 @@
+name: solarized-dark
+mode: dark
+description: "Solarized Dark - Windows Terminal palette"
+neovim_colorscheme: "solarized"
+
+colors:
+  background:    "#002b36"
+  foreground:    "#839496"
+  cursor:        "#ffffff"
+  selection_bg:  "#073642"
+  selection_fg:  "#93a1a1"
+  black:         "#002b36"
+  red:           "#dc322f"
+  green:         "#859900"
+  yellow:        "#b58900"
+  blue:          "#268bd2"
+  magenta:       "#d33682"
+  cyan:          "#2aa198"
+  white:         "#eee8d5"
+  bright_black:  "#073642"
+  bright_red:    "#cb4b16"
+  bright_green:  "#586e75"
+  bright_yellow: "#657b83"
+  bright_blue:   "#839496"
+  bright_magenta: "#6c71c4"
+  bright_cyan:   "#93a1a1"
+  bright_white:  "#fdf6e3"
+
+terminal:
+  wezterm_scheme: "Builtin Solarized Dark"
+  ghostty_uses_palette: true
+
+tmux:
+  default_bg:           "#002b36"
+  default_fg:           "#839496"
+  active_pane_border:   "#268bd2"
+  inactive_pane_border: "#586e75"
+  left1_bg:             "#268bd2"
+  left1_fg:             "#002b36"
+  copy_mode_bg:         "#859900"
+  copy_mode_fg:         "#002b36"
+  window_curr_bg:       "#b58900"
+  window_curr_fg:       "#002b36"
+  window_bg:            "#073642"
+  window_fg:            "#b58900"
+  sync_color:           "#dc322f"
+  prefix_indicator:     "#859900"
+  right1_bg:            "#268bd2"
+  right1_fg:            "#002b36"
+  right2_bg:            "#073642"
+  right2_fg:            "#93a1a1"
+
+fzf:
+  bg:        "#002b36"
+  bg_plus:   "#073642"
+  fg:        "#839496"
+  fg_plus:   "#93a1a1"
+  hl:        "#268bd2"
+  hl_plus:   "#2aa198"
+  border:    "#586e75"
+  gutter:    "#002b36"
+  header:    "#b58900"
+  info:      "#586e75"
+  label:     "#586e75"
+  marker:    "#d33682"
+  pointer:   "#d33682"
+  prompt:    "#268bd2"
+  query_fg:  "#93a1a1"
+  scrollbar: "#586e75"
+  separator: "#586e75"
+  spinner:   "#cb4b16"
+
+delta:
+  section_name:                  "solarized-dark"
+  minus_style:                   'syntax "#3b2c33"'
+  minus_non_emph_style:          'syntax "#3b2c33"'
+  minus_emph_style:              'syntax "#5e3035"'
+  minus_empty_line_marker_style: 'syntax "#3b2c33"'
+  line_numbers_minus_style:      '"#dc322f"'
+  plus_style:                    'syntax "#1d432a"'
+  plus_non_emph_style:           'syntax "#1d432a"'
+  plus_emph_style:               'syntax "#355720"'
+  plus_empty_line_marker_style:  'syntax "#1d432a"'
+  line_numbers_plus_style:       '"#859900"'
+  line_numbers_zero_style:       '"#586e75"'
+
+lazygit:
+  active_border_color:         ["#268bd2", "bold"]
+  inactive_border_color:       ["#586e75"]
+  searching_active_border:     ["#b58900", "bold"]
+  options_text_color:          ["#268bd2"]
+  selected_line_bg_color:      ["#073642"]
+  cherry_picked_commit_fg:     ["#268bd2"]
+  cherry_picked_commit_bg:     ["#d33682"]
+  marked_base_commit_fg:       ["#859900"]
+  marked_base_commit_bg:       ["#b58900"]
+  unstaged_changes_color:      ["#dc322f"]
+  default_fg_color:            ["#839496"]
