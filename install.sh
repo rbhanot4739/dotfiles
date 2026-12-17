@@ -80,7 +80,7 @@ require_tty
 
 # 1. Homebrew + CLI prerequisites (macOS or personal Linux; work Linux uses Nix)
 if [[ "${OS_NAME}" == "Darwin" || "${IS_WORK}" == "false" ]]; then
-  "${BOOTSTRAP_DIR}/homebrew.sh" "${PROFILE_FLAG}"
+  bash "${BOOTSTRAP_DIR}/homebrew.sh" "${PROFILE_FLAG}"
 
   if [[ -x /opt/homebrew/bin/brew ]]; then
     eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -93,11 +93,11 @@ fi
 
 # 2. SSH key setup (only when --rw mode is requested)
 if [[ "${ACCESS_MODE}" == "rw" ]]; then
-  "${BOOTSTRAP_DIR}/ssh.sh" "${PROFILE_FLAG}"
+  bash "${BOOTSTRAP_DIR}/ssh.sh" "${PROFILE_FLAG}"
 fi
 
 # 3. Chezmoi init + apply + git remote configuration
-"${BOOTSTRAP_DIR}/chezmoi.sh" "${PROFILE_FLAG}" "--${ACCESS_MODE}"
+bash "${BOOTSTRAP_DIR}/chezmoi.sh" "${PROFILE_FLAG}" "--${ACCESS_MODE}"
 
 echo ""
 echo "╔══════════════════════════════════════════════════════╗"
