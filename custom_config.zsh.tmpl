@@ -3,7 +3,9 @@
 # ===================================
 # Work-Specific Aliases
 # ===================================
+{{- if .is_work }}
 [[ -f "$HOME/work_config.zsh" ]] && source "$HOME/work_config.zsh"
+{{- end }}
 
 # ===================================
 # ===================================
@@ -47,6 +49,7 @@ alias gcma='git commit --amend '
 alias gs='git status'
 alias gb='git branch '
 alias gba='git branch -a'
+alias gcl='git clone'
 
 # Diff
 alias gd='git diff'

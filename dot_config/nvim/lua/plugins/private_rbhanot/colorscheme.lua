@@ -17,6 +17,22 @@ return {
     "Shatur/neovim-ayu",
   },
   {
+    -- colorschemes "onehalfdark" / "onehalflight" live in the plugin's vim/ subdirectory
+    "sonph/onehalf",
+    lazy = false,
+    priority = 1000,
+    init = function(plugin)
+      vim.opt.rtp:append(plugin.dir .. "/vim")
+    end,
+  },
+  {
+    -- colorscheme "solarized"; picks dark/light from vim.o.background
+    "maxmx03/solarized.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {},
+  },
+  {
     "rose-pine/neovim",
   },
   {

@@ -891,7 +891,8 @@ return {
       enabled = true,
       config = function(opts, defaults)
         table.insert(opts.remote_patterns, { "^(https://).+@(.*):(.*)", "%1%2/%3" })
-        opts.url_patterns["github%.com"]["master"] = "/blob/master/{file}#L{line_start}-L{line_end}"
+        opts.url_patterns["github%.com"].master = "/blob/master/{file}#L{line_start}-L{line_end}"
+        opts.url_patterns["^https://github%.[^/]+/"] = vim.deepcopy(opts.url_patterns["github%.com"])
       end,
     },
     dashboard = {

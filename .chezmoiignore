@@ -20,10 +20,21 @@ logs/
 
 
 # ------------------------------------------------------
+# Repo bootstrap, metadata & docs (not deployed to $HOME)
+# ------------------------------------------------------
+install.sh
+bootstrap
+work.ignore
+project-mise.toml
+README.md
+
+
+# ------------------------------------------------------
 # AI tool configs (project-local, not for home directory)
 # ------------------------------------------------------
 .claude
-.claude/**
+**/.claude
+**/.cursor
 .aider*
 
 
@@ -34,14 +45,11 @@ logs/
 
 # Terminal emulators and other Mac apps
 .config/ghostty
-.config/ghostty/**
 .wezterm.lua
 .config/wezterm
-.config/wezterm/**
 .config/gh-dash
 .config/yazi
 .config/karabiner
-.config/karabiner/**
 
 # Homebrew bundle for macOS
 Brewfile.darwin
@@ -80,15 +88,22 @@ Brewfile*
 
 
 # ------------------------------------------------------
+# Work machines (Linux or macOS): see work.ignore
+# ------------------------------------------------------
+{{- if .is_work }}
+{{ include "work.ignore" }}
+{{- else }}
+.work-gitconfig
+{{- end }}
+
+
+# ------------------------------------------------------
 # Legacy theme system, superseded by ~/.config/themes/
 # Source files kept in repo as backup; not deployed and hidden from status/diff.
 # ------------------------------------------------------
 tmux-themes
-tmux-themes/**
 fzf-themes
-fzf-themes/**
 delta-themes
-delta-themes/**
 delta-themes.gitconfig
 scripts/theme-monitor
 scripts/theme-switcher
@@ -111,8 +126,6 @@ zsh_functions/tm_widget
 
 # Dev-only verification scripts, never deployed
 .config/themes/dev
-.config/themes/dev/**
 
 # Previous theme system, kept in the repo only as a reference for comparisons
 .config/themes-old
-.config/themes-old/**

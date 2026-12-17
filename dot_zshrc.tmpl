@@ -37,7 +37,8 @@ setopt APPEND_HISTORY INC_APPEND_HISTORY SHARE_HISTORY
 setopt HIST_IGNORE_SPACE HIST_IGNORE_ALL_DUPS HIST_SAVE_NO_DUPS
 setopt HIST_FIND_NO_DUPS HIST_REDUCE_BLANKS
 
-# Atuin or Custom History Filtering
+# Atuin (personal machines) or Custom History Filtering (work / fallback)
+{{- if not .is_work }}
 if command -v atuin >/dev/null; then
     export ATUIN_NOBIND="true"
     eval "$(atuin init zsh)"
@@ -49,6 +50,7 @@ if command -v atuin >/dev/null; then
         bindkey '^[[1;2A' atuin-up-search
     }
 else
+{{- end }}
     HIST_IGNORE_REGEXES=(
         '^#.*' '^r$' '^ee$' '^xx$' '^c$' '^z' '^zi'
         '^cm apply' '^cmcd$' '^gs' '^h$' '^gpl' '^gps'
@@ -70,7 +72,9 @@ else
         bindkey -M viins '^R' fzf-history-widget
         bindkey -M vicmd '^R' fzf-history-widget
     }
+{{- if not .is_work }}
 fi
+{{- end }}
 
 
 # =====================================
@@ -140,10 +144,6 @@ fi
 
 if command -v fzf >/dev/null; then
   source <(fzf --zsh)
-fi
-
-if command -v zoxide >/dev/null; then
-  eval "$(zoxide init zsh)"
 fi
 
 # =====================================

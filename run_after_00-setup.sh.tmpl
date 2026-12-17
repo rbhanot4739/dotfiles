@@ -44,7 +44,7 @@ fi
 # ======================================================
 {{- if .is_linux_work }}
 
-{{ else }}
+{{- else if .is_linux }}
 if ! command -v brew >/dev/null 2>&1; then
   echo "Installing Linuxbrew..."
   if [[ ! -d /home/linuxbrew ]]; then

@@ -1,0 +1,8 @@
+# ======================================================
+# Paths excluded on all work machines (.is_work == true)
+# Included automatically by .chezmoiignore
+# ======================================================
+
+.config/atuin
+.config/opencode
+.local/share/devbox

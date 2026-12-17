@@ -9,4 +9,8 @@ light_theme_file="$HOME/.theme_light"
 [[ -f "$dark_theme_file" ]] || printf '%s\n' tokyonight-night > "$dark_theme_file"
 [[ -f "$light_theme_file" ]] || printf '%s\n' tokyonight-day > "$light_theme_file"
 
+if [[ -x "$HOME/.config/themes/bin/theme-switch" ]]; then
+  THEMES_SKIP_NVIM=1 "$HOME/.config/themes/bin/theme-switch" --apply --quiet || true
+fi
+
 echo "[theme-init] Ensured default theme state files."
