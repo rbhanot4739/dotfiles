@@ -15,6 +15,9 @@ set -Eeuo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BOOTSTRAP_DIR="${REPO_DIR}/bootstrap"
 
+# Ensure executable bit is set on entrypoint and all bootstrap modules
+chmod +x "${REPO_DIR}/install.sh" "${BOOTSTRAP_DIR}"/*.sh 2>/dev/null || true
+
 # shellcheck source=bootstrap/lib.sh
 source "${BOOTSTRAP_DIR}/lib.sh"
 

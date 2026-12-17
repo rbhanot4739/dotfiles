@@ -2,4 +2,4 @@
 
 [user]
     name = Rohit Bhanot
-    email = {{ .work_email }}
+    email = {{ index . "work_email" | default "" }}

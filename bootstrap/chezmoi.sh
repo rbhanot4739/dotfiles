@@ -45,6 +45,11 @@ fi
 
 CHEZMOI_DIR="${HOME}/.local/share/chezmoi"
 
+# Remove obsolete static dot_work-gitconfig if replaced by dot_work-gitconfig.tmpl
+if [[ -f "${CHEZMOI_DIR}/dot_work-gitconfig" && -f "${CHEZMOI_DIR}/dot_work-gitconfig.tmpl" ]]; then
+  rm -f "${CHEZMOI_DIR}/dot_work-gitconfig"
+fi
+
 ensure_github_username
 
 HTTPS_URL="https://github.com/${GITHUB_USERNAME}/dotfiles.git"

@@ -95,16 +95,18 @@
 	autoSetupRemote = true
 
 {{- if .is_work }}
-{{- if .work_git_dir }}
-[includeIf "gitdir/i:{{ trimSuffix "/" .work_git_dir }}/"]
+{{- $work_git_dir := index . "work_git_dir" | default "" }}
+{{- $work_git_domain := index . "work_git_domain" | default "" }}
+{{- if $work_git_dir }}
+[includeIf "gitdir/i:{{ trimSuffix "/" $work_git_dir }}/"]
 	path = ~/.work-gitconfig
 {{- end }}
-{{- if .work_git_domain }}
-[includeIf "hasconfig:remote.*.url:https://{{ .work_git_domain }}/**"]
+{{- if $work_git_domain }}
+[includeIf "hasconfig:remote.*.url:https://{{ $work_git_domain }}/**"]
 	path = ~/.work-gitconfig
-[includeIf "hasconfig:remote.*.url:git@{{ .work_git_domain }}:*/**"]
+[includeIf "hasconfig:remote.*.url:git@{{ $work_git_domain }}:*/**"]
 	path = ~/.work-gitconfig
-[includeIf "hasconfig:remote.*.url:ssh://git@{{ .work_git_domain }}/**"]
+[includeIf "hasconfig:remote.*.url:ssh://git@{{ $work_git_domain }}/**"]
 	path = ~/.work-gitconfig
 {{- end }}
 {{- end }}
